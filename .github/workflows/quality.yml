@@ -1,0 +1,89 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-analysis:
+    name: Static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Lint PHP
+        run: find wp-content -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Check JavaScript syntax
+        run: find wp-content -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Validate JSON
+        run: php -r 'json_decode(file_get_contents("wp-content/themes/craft-commerce/theme.json"), true, 512, JSON_THROW_ON_ERROR);'
+
+      - name: Validate Docker configuration
+        run: cp .env.example .env && docker compose config --quiet
+
+  integration:
+    name: WordPress integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_DATABASE: wordpress
+          MYSQL_USER: wordpress
+          MYSQL_PASSWORD: wordpress
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli
+          coverage: none
+          tools: wp-cli
+
+      - name: Install WordPress
+        run: |
+          wp core download --path=/tmp/wordpress --quiet
+          wp config create --path=/tmp/wordpress --dbname=wordpress --dbuser=wordpress --dbpass=wordpress --dbhost=127.0.0.1:3306 --quiet
+          wp core install --path=/tmp/wordpress --url=http://localhost --title=CraftCommerce --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email --quiet
+
+      - name: Install WooCommerce and project packages
+        run: |
+          wp plugin install woocommerce --activate --path=/tmp/wordpress --quiet
+          cp -R wp-content/plugins/store-suite-core /tmp/wordpress/wp-content/plugins/
+          cp -R wp-content/themes/craft-commerce /tmp/wordpress/wp-content/themes/
+          wp plugin activate store-suite-core --path=/tmp/wordpress
+          wp theme activate craft-commerce --path=/tmp/wordpress
+
+      - name: Generate and verify demo catalog
+        run: |
+          wp store-suite seed --yes --path=/tmp/wordpress
+          test "$(wp post list --post_type=product --format=count --path=/tmp/wordpress)" -ge 8
+          wp eval 'if (! class_exists("WooCommerce") || ! wp_get_theme()->exists()) { exit(1); }' --path=/tmp/wordpress

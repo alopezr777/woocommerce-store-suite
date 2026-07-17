@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">CraftCommerce storefront preview</title>
+  <desc id="desc">Desktop preview of the CraftCommerce handmade WooCommerce storefront.</desc>
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6c3a8"/>
+      <stop offset="1" stop-color="#876c54"/>
+    </linearGradient>
+    <linearGradient id="object" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#526b58"/>
+      <stop offset="1" stop-color="#21372a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#17211c" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="900" fill="#f7f3ec"/>
+  <rect width="1440" height="34" fill="#1d3327"/>
+  <text x="720" y="22" fill="#fff" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2" text-anchor="middle">COMPLIMENTARY DELIVERY ON ORDERS OVER €120</text>
+
+  <rect y="34" width="1440" height="82" fill="#fff"/>
+  <line x1="0" y1="116" x2="1440" y2="116" stroke="#d9ded8"/>
+  <text x="88" y="77" fill="#17211c" font-family="Georgia, serif" font-size="27">CraftCommerce</text>
+  <text x="88" y="96" fill="#667068" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.2">CONSIDERED GOODS FOR EVERYDAY LIVING</text>
+  <g fill="#17211c" font-family="Arial, sans-serif" font-size="12" font-weight="600">
+    <text x="588" y="82">Home</text>
+    <text x="658" y="82">Shop</text>
+    <text x="720" y="82">Collections</text>
+    <text x="818" y="82">Our story</text>
+    <text x="1162" y="82">Account</text>
+    <text x="1245" y="82">Cart</text>
+  </g>
+  <circle cx="1297" cy="78" r="14" fill="#2f4a3a"/>
+  <text x="1297" y="82" fill="#fff" font-family="Arial, sans-serif" font-size="9" font-weight="700" text-anchor="middle">2</text>
+
+  <g transform="translate(88 182)">
+    <text y="20" fill="#b96f4a" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2">MADE SLOWLY. DESIGNED TO LAST.</text>
+    <text y="88" fill="#17211c" font-family="Georgia, serif" font-size="59">Objects with purpose,</text>
+    <text y="151" fill="#17211c" font-family="Georgia, serif" font-size="59">crafted for home.</text>
+    <text y="200" fill="#667068" font-family="Arial, sans-serif" font-size="16">A considered collection of small-batch furniture and everyday</text>
+    <text y="226" fill="#667068" font-family="Arial, sans-serif" font-size="16">pieces made by independent craftspeople.</text>
+    <rect y="264" width="210" height="52" fill="#2f4a3a"/>
+    <text x="105" y="296" fill="#fff" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.3" text-anchor="middle">EXPLORE THE COLLECTION</text>
+  </g>
+
+  <g>
+    <rect x="775" y="158" width="488" height="478" fill="url(#hero)"/>
+    <path d="M880 497 C918 383 927 294 1015 265 C1068 248 1107 292 1123 350 L1160 496 Z" fill="#cbb28f" opacity=".88"/>
+    <path d="M842 506 H1200" stroke="#f7f3ec" stroke-width="9" opacity=".5"/>
+    <rect x="1056" y="405" width="232" height="258" fill="url(#object)" stroke="#f7f3ec" stroke-width="10"/>
+    <circle cx="1172" cy="518" r="56" fill="none" stroke="#d6c3a8" stroke-width="18"/>
+    <text x="798" y="608" fill="#fff" font-family="Georgia, serif" font-size="16">Oak collection</text>
+    <text x="1080" y="636" fill="#fff" font-family="Georgia, serif" font-size="15">Natural forms</text>
+  </g>
+
+  <rect y="726" width="1440" height="174" fill="#fff"/>
+  <g transform="translate(88 770)">
+    <text y="12" fill="#b96f4a" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">SHOP BY COLLECTION</text>
+    <text y="58" fill="#17211c" font-family="Georgia, serif" font-size="34">Made for the rhythm of daily life.</text>
+  </g>
+  <g transform="translate(788 760)">
+    <rect width="128" height="116" fill="#e8ddcd"/>
+    <rect x="142" width="128" height="116" fill="#c9d0c5"/>
+    <rect x="284" width="128" height="116" fill="#d7c2b3"/>
+    <rect x="426" width="128" height="116" fill="#b8c2b8"/>
+    <g fill="#17211c" font-family="Georgia, serif" font-size="16">
+      <text x="14" y="96">Dining</text>
+      <text x="156" y="96">Living</text>
+      <text x="298" y="96">Lighting</text>
+      <text x="440" y="96">Objects</text>
+    </g>
+  </g>
+</svg>

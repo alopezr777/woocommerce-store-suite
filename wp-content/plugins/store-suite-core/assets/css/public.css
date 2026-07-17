@@ -1,0 +1,64 @@
+.store-suite-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 6px 10px;
+    background: #17211c;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.store-suite-badge--new {
+    background: #2f4a3a;
+}
+
+.store-suite-badge--limited {
+    background: #b96f4a;
+}
+
+.single-product .store-suite-badge {
+    position: static;
+    margin-bottom: 18px;
+}
+
+.store-suite-order-notes {
+    margin-top: 32px;
+    padding: 24px;
+    background: #f7f3ec;
+}
+
+.store-suite-order-notes h3 {
+    margin-top: 0;
+}
+
+.store-suite-shipping-progress {
+    margin-bottom: 28px;
+    padding: 18px 20px;
+    border: 1px solid #d9ded8;
+    background: #f7f3ec;
+}
+
+.store-suite-shipping-progress p {
+    margin: 0 0 10px;
+    font-size: 0.86rem;
+}
+
+.store-suite-shipping-progress__track {
+    height: 4px;
+    overflow: hidden;
+    background: #d9ded8;
+}
+
+.store-suite-shipping-progress__track span {
+    display: block;
+    height: 100%;
+    background: #2f4a3a;
+}

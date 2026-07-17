@@ -1,0 +1,10 @@
+.env
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/
+wordpress/
+wp-content/uploads/
+*.log
+*.sql
+*.zip

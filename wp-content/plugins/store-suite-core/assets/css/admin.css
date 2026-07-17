@@ -1,0 +1,53 @@
+.store-suite-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.store-suite-metrics > div {
+    padding: 14px;
+    border: 1px solid #dcdcde;
+    background: #f6f7f7;
+}
+
+.store-suite-metrics span,
+.store-suite-metrics strong {
+    display: block;
+}
+
+.store-suite-metrics span {
+    margin-bottom: 8px;
+    color: #646970;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.store-suite-metrics strong {
+    color: #1d2327;
+    font-size: 21px;
+}
+
+.store-suite-dashboard-link {
+    margin: 16px 0 0;
+}
+
+.store-suite-demo-page > p {
+    max-width: 760px;
+    font-size: 15px;
+}
+
+.store-suite-demo-card {
+    max-width: 720px;
+    margin-top: 24px;
+    padding: 28px;
+    border: 1px solid #dcdcde;
+    background: #ffffff;
+}
+
+@media (max-width: 782px) {
+    .store-suite-metrics {
+        grid-template-columns: 1fr;
+    }
+}
